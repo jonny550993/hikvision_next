@@ -105,7 +105,7 @@ def mock_isapi(respx_mock, request):
     """Mock ISAPI instance."""
 
     device_url = getattr(request, "param", TEST_HOST)
-    digest_header = 'Digest realm="testrealm", qop="auth", nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093", opaque="7995"'
+    digest_header = 'Digest realm="testrealm", qop="auth", nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093", opaque="799d5"'
     respx.get(f"{device_url}/ISAPI/System/deviceInfo").respond(
         status_code=401, headers={"WWW-Authenticate": digest_header}
     )
